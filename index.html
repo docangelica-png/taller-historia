@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller: Una nueva mirada a mi historia</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 30px 15px;
+    background: linear-gradient(135deg, #fbf4ea 0%, #f0dec8 100%);
+    font-family: Georgia, serif;
+    color: #4a3321;
+    display: flex;
+    justify-content: center;
+  }
+  .hoja {
+    background: #fffefb;
+    max-width: 720px;
+    width: 100%;
+    padding: 40px 35px;
+    border-radius: 20px;
+    border: 2px solid #d4af37;
+    box-shadow: 0 15px 40px rgba(82, 52, 28, 0.15), inset 0 0 0 6px #fffefb, inset 0 0 0 7px #e5c675;
+  }
+  .cabecera { text-align: center; margin-bottom: 30px; }
+  .sello {
+    display: inline-block;
+    padding: 5px 20px;
+    border-radius: 30px;
+    background: #fdf3d7;
+    border: 1px solid #c89d2b;
+    color: #7a5422;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 36px; color: #54331a; margin: 5px 0; }
+  h1 em { color: #a66f24; display: block; font-size: 40px; }
+  .adorno { color: #c89d2b; font-size: 20px; margin: 10px 0; }
+  .intro { font-size: 15.5px; color: #6d4f38; max-width: 500px; margin: 0 auto; line-height: 1.5; }
+  .tarjeta {
+    background: #ffffff;
+    border: 1.5px solid #e6ce94;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    transition: all 0.3s ease;
+  }
+  .tarjeta:focus-within {
+    border-color: #d4af37;
+    box-shadow: 0 0 22px rgba(212, 175, 55, 0.45);
+    transform: translateY(-2px);
+  }
+  .titulo-p { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-weight: bold; font-size: 16px; }
+  .num {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, #fff6d6, #dfb858);
+    border: 1.5px solid #b5861b;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  textarea {
+    width: 100%; min-height: 80px; padding: 12px;
+    border-radius: 10px; border: 1px solid #e6d3a7;
+    background: #fcfaf5; font-family: Georgia, serif;
+    font-size: 15px; color: #3a2718; outline: none; resize: vertical;
+  }
+  textarea:focus { background: #ffffff; border-color: #c89d2b; }
+  .pie { text-align: center; margin-top: 25px; }
+  .btn {
+    background: linear-gradient(135deg, #d4af37, #9e7316);
+    color: #fff; border: none; padding: 15px 32px;
+    font-family: Georgia, serif; font-size: 16px; font-weight: bold;
+    border-radius: 40px; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(158, 115, 22, 0.35);
+  }
+  .btn:hover { transform: scale(1.03); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.65); }
+  .chispa {
+    position: fixed; pointer-events: none; font-size: 22px;
+    animation: volar 1.2s ease-out forwards; z-index: 9999;
+  }
+  @keyframes volar {
+    0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) scale(1.4); opacity: 0; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .hoja { box-shadow: none; border: 2px solid #c89d2b; }
+    .pie { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="hoja">
+    <div class="cabecera">
+      <div class="sello">✦ Taller Interactivo ✦</div>
+      <h1>Una nueva mirada <em>a mi historia</em></h1>
+      <div class="adorno">❧ ♡ ❧</div>
+      <p class="intro">Tómate unos minutos en calma para reflexionar sobre tu historia personal. Escribe tus respuestas en cada espacio iluminado.</p>
+    </div>
+
+    <div class="tarjeta">
+      <div class="titulo-p"><div class="num">1</div>¿Qué experiencias de mi vida han influido en mi manera de pensar y actuar?</div>
+      <textarea placeholder="Escribe aquí tu reflexión..."></textarea>
+    </div>
+
+    <div class="tarjeta">
+      <div class="titulo-p"><div class="num">2</div>¿Hay alguna situación de mi pasado que hoy comprendo de una manera diferente?</div>
+      <textarea placeholder="Escribe aquí tu reflexión..."></textarea>
+    </div>
+
+    <div class="tarjeta">
+      <div class="titulo-p"><div class="num">3</div>Cuando enfrento una dificultad, ¿suelo verla siempre de la misma manera?</div>
+      <textarea placeholder="Escribe aquí tu reflexión..."></textarea>
+    </div>
+
+    <div class="tarjeta">
+      <div class="titulo-p"><div class="num">4</div>¿Qué podría cambiar si aprendiera a mirar una situación desde otra perspectiva?</div>
+      <textarea placeholder="Escribe aquí tu reflexión..."></textarea>
+    </div>
+
+    <div class="pie">
+      <button class="btn" onclick="brillar(event)">✨ Guardar o Imprimir mi reflexión ✨</button>
+    </div>
+  </div>
+
+<script>
+  function brillar(e) {
+    const iconos = ['✨', '⭐', '💛', '✦'];
+    for (let i = 0; i < 25; i++) {
+      const s = document.createElement('div');
+      s.className = 'chispa';
+      s.textContent = iconos[Math.floor(Math.random() * iconos.length)];
+      s.style.left = e.clientX + 'px';
+      s.style.top = e.clientY + 'px';
+      const a = Math.random() * Math.PI * 2;
+      const d = 60 + Math.random() * 140;
+      s.style.setProperty('--x', Math.cos(a) * d + 'px');
+      s.style.setProperty('--y', Math.sin(a) * d + 'px');
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 1200);
+    }
+    setTimeout(() => window.print(), 650);
+  }
+</script>
+</body>
+</html>
